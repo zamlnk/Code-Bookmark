@@ -12,5 +12,6 @@ src-tauri/target/
 src-tauri/gen/
 !release/
 !release/代码书签.exe
+!release/代码书签_2.0.0_x64-setup.exe
 
 *.tmp
