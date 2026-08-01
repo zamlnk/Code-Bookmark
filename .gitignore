@@ -1,0 +1,13 @@
+node_modules/
+
+# Personal bookmark data
+bookmarks/*
+!bookmarks/.gitkeep
+bookmarks.json
+
+# Keep the portable executable, ignore unpacked build output and logs
+release/*
+!release/
+!release/代码书签.exe
+
+*.tmp

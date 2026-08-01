@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10231f">
+  <title>代码书签</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand-block">
+        <div class="brand-mark">&lt;/&gt;</div>
+        <div><h1>代码书签</h1><p>随手存，马上取</p></div>
+      </div>
+      <div class="header-actions">
+        <button id="pinButton" class="window-button" type="button" title="置顶窗口" aria-label="置顶窗口" aria-pressed="false">置顶</button>
+        <button id="addButton" class="icon-button primary" type="button" title="添加代码书签" aria-label="添加代码书签">+</button>
+      </div>
+    </header>
+
+    <section class="search-panel" aria-label="搜索代码书签">
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="搜索单词、代码、备注..." autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="toolbar-row">
+        <span id="countLabel" class="count-label">0 个书签</span>
+        <div class="toolbar-actions">
+          <button id="exportButton" class="text-button" type="button">导出</button>
+          <button id="importButton" class="text-button" type="button">导入</button>
+          <input id="importInput" type="file" accept="application/json" hidden>
+        </div>
+      </div>
+      <div id="categoryFilters" class="category-filters" role="group" aria-label="平台分类"></div>
+    </section>
+
+    <section id="bookmarkList" class="bookmark-list" aria-live="polite"></section>
+    <section id="emptyState" class="empty-state" hidden>
+      <div class="empty-icon">✦</div>
+      <h2 id="emptyTitle">还没有代码书签</h2>
+      <p id="emptyText">把常用的单词、命令或一行代码放进来，之后随手一点就能复制。</p>
+      <button id="emptyAddButton" class="soft-button" type="button">添加第一条</button>
+    </section>
+
+    <footer class="app-footer"><span class="status-dot"></span><span id="syncLabel">正在连接本机文件</span><span class="footer-separator">·</span><span>单击复制，双击编辑</span></footer>
+  </main>
+
+  <dialog id="editorDialog" class="editor-dialog">
+    <form id="editorForm" method="dialog">
+      <div class="dialog-heading">
+        <div><span class="eyebrow" id="dialogEyebrow">新建书签</span><h2 id="dialogTitle">添加代码书签</h2></div>
+        <button id="closeDialogButton" class="dialog-close" type="button" aria-label="关闭编辑窗口">×</button>
+      </div>
+      <label class="field-label" for="titleInput">名称 <span>用于快速识别</span></label>
+      <input id="titleInput" class="text-input" type="text" maxlength="48" placeholder="例如：数组去重" required>
+      <label class="field-label" for="contentInput">代码内容 <span>单词、一行或一小段都可以</span></label>
+      <textarea id="contentInput" class="code-input" rows="5" maxlength="2000" placeholder="例如：const unique = [...new Set(list)]" required></textarea>
+      <label class="field-label" for="categoryInput">平台分类 <span>方便筛选和查找</span></label>
+      <div class="category-picker">
+        <select id="categorySelect" class="text-input category-select" aria-label="选择已有分类">
+          <option value="">选择已有分类</option>
+        </select>
+        <input id="categoryInput" class="text-input category-input" type="text" maxlength="32" placeholder="输入新分类，例如：Godot">
+      </div>
+      <label class="field-label" for="noteInput">备注 <span>可选</span></label>
+      <input id="noteInput" class="text-input" type="text" maxlength="120" placeholder="例如：JavaScript / 常用工具">
+      <div class="dialog-actions">
+        <button id="deleteButton" class="danger-button" type="button" hidden>删除</button>
+        <div class="dialog-actions-right"><button id="cancelButton" class="secondary-button" type="button">取消</button><button class="save-button" type="submit">保存书签</button></div>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
