@@ -2,37 +2,13 @@
   "name": "code-bookmarks",
   "version": "1.0.0",
   "description": "轻量代码书签",
-  "main": "main.js",
+  "main": "src-tauri/src/main.rs",
   "scripts": {
-    "start": "electron .",
-    "dist": "electron-builder --win portable"
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "dist": "tauri build"
   },
   "devDependencies": {
-    "electron": "^37.2.6",
-    "electron-builder": "^26.0.12"
-  },
-  "build": {
-    "appId": "com.local.codebookmarks",
-    "productName": "代码书签",
-    "asar": false,
-    "files": [
-      "index.html",
-      "styles.css",
-      "app.js",
-      "server.js",
-      "main.js",
-      "preload.js",
-      "bookmarks/**"
-    ],
-    "win": {
-      "target": ["portable"],
-      "icon": null
-    },
-    "portable": {
-      "artifactName": "代码书签.exe"
-    },
-    "directories": {
-      "output": "release"
-    }
+    "@tauri-apps/cli": "^2.11.4"
   }
 }
