@@ -1,0 +1,14 @@
+{
+  "name": "code-bookmarks",
+  "version": "2.0.0",
+  "description": "轻量代码书签",
+  "main": "src-tauri/src/main.rs",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "dist": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.4"
+  }
+}

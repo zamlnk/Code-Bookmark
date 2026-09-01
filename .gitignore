@@ -1,0 +1,14 @@
+node_modules/
+src-tauri/target/
+
+# Personal bookmark data
+bookmarks/*
+!bookmarks/.gitkeep
+bookmarks.json
+
+# Ignore Tauri build output and local release artifacts
+release/
+src-tauri/target/
+src-tauri/gen/
+
+*.tmp
