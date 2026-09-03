@@ -87,7 +87,8 @@ function openEditor(bookmark = null) {
   editingId = bookmark?.id || null;
   elements.dialogEyebrow.textContent = bookmark ? "编辑书签" : "新建书签";
   elements.dialogTitle.textContent = bookmark ? "编辑代码书签" : "添加代码书签";
-  elements.title.value = bookmark?.title || ""; elements.content.value = bookmark?.content || ""; elements.category.value = bookmark?.category || defaultCategory;
+  const newBookmarkCategory = activeCategory || defaultCategory;
+  elements.title.value = bookmark?.title || ""; elements.content.value = bookmark?.content || ""; elements.category.value = bookmark?.category || newBookmarkCategory;
   elements.categorySelect.value = bookmark?.category || ""; elements.note.value = bookmark?.note || ""; elements.deleteButton.hidden = !bookmark;
   elements.dialog.showModal(); requestAnimationFrame(() => elements.title.focus());
 }

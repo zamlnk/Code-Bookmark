@@ -7,7 +7,8 @@ use std::{
 use tauri::{Manager, State};
 
 const MAX_TITLE_LENGTH: usize = 100;
-const MAX_CONTENT_LENGTH: usize = 10_000;
+const MAX_CONTENT_LENGTH: usize = 100_000;
+const MAX_NOTE_LENGTH: usize = 100_000;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct Bookmark {
@@ -43,6 +44,7 @@ fn valid(bookmark: &Bookmark) -> bool {
         && !bookmark.content.trim().is_empty()
         && bookmark.title.chars().count() <= MAX_TITLE_LENGTH
         && bookmark.content.chars().count() <= MAX_CONTENT_LENGTH
+        && bookmark.note.chars().count() <= MAX_NOTE_LENGTH
 }
 
 fn bookmark_path(data_dir: &Path, id: &str) -> Result<PathBuf, String> {
