@@ -3,77 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10231f">
+  <meta name="theme-color" content="#097564">
   <title>代码书签</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app-shell">
-    <header class="app-header">
-      <div class="brand-block">
-        <div class="brand-mark">&lt;/&gt;</div>
-        <div><h1>代码书签</h1><p>随手存，马上取</p></div>
-      </div>
-      <div class="header-actions">
-        <button id="pinButton" class="window-button" type="button" title="置顶窗口" aria-label="置顶窗口" aria-pressed="false">置顶</button>
-        <button id="addButton" class="icon-button primary" type="button" title="添加代码书签" aria-label="添加代码书签">+</button>
+    <header class="top">
+      <h1><i data-icon="mark"></i>代码书签</h1>
+      <nav><button id="bookTab" aria-pressed="true" data-icon="grid">随手存</button><button id="recTab" aria-expanded="false" data-icon="wave"><span id="recLabel">录音</span></button></nav>
+      <div class="tools">
+        <button id="github" data-icon="sync" title="检查更新" aria-label="检查更新"><span>检查更新</span></button>
+        <button id="settings" title="截图设置" aria-label="截图设置">⚙</button><button id="pinButton" data-icon="pin" title="置顶" aria-label="置顶" aria-pressed="false"></button>
+        <button class="soft-button" data-icon="crop" id="capture">截图</button>
+        <button class="primary" data-icon="plus" id="addButton">新建</button>
       </div>
     </header>
-
-    <section class="search-panel" aria-label="搜索代码书签">
-      <label class="search-box">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="searchInput" type="search" placeholder="搜索单词、代码、备注..." autocomplete="off">
-        <kbd>/</kbd>
-      </label>
-      <div class="toolbar-row">
-        <span id="countLabel" class="count-label">0 个书签</span>
-        <div class="toolbar-actions">
-          <button id="exportButton" class="text-button" type="button">导出</button>
-          <button id="importButton" class="text-button" type="button">导入</button>
-          <input id="importInput" type="file" accept="application/json" hidden>
+    <div id="bookPage">
+      <div class="search-row">
+        <label class="search" data-icon="search"><input id="searchInput" type="search" placeholder="搜索标题、备注或代码" autocomplete="off"><kbd>/</kbd></label>
+        <div id="filters"><button data-kind="" aria-pressed="true">全部</button><button data-kind="photo" data-icon="image">图文</button><button data-kind="text" data-icon="code">文字 / 代码</button></div>
+      </div>
+      <div id="categoryFilters"></div>
+      <button class="drop" id="pick" data-icon="image"><span>粘贴截图 <kbd>Ctrl + V</kbd> 或拖入图片</span><b>选择图片</b></button>
+      <div class="toolbar-row"><strong id="countLabel"></strong><div><button id="importButton" data-icon="in">导入</button><button id="exportButton" data-icon="out">导出</button></div></div>
+      <section id="bookmarkList"></section>
+      <section id="emptyState" hidden><h2>没有找到内容</h2><p>试试其他关键词，或新建一条随手存。</p></section>
+    </div>
+    <section id="recPage" hidden aria-label="录音">
+      <div class="rec-panel">
+        <div class="rec-modes" role="group" aria-label="录音模式">
+          <button data-mode="both" aria-pressed="true">双端混录</button>
+          <button data-mode="system" aria-pressed="false">仅系统声音</button>
+          <button data-mode="mic" aria-pressed="false">仅麦克风</button>
         </div>
+        <div class="rec-meter"><b>系统声</b><select id="speaker" aria-label="播放设备"><option value="">检测中…</option></select><meter aria-label="系统音量" value="0"></meter></div>
+        <div class="rec-meter"><b>麦克风</b><select id="microphone" aria-label="麦克风"><option value="">检测中…</option></select><meter aria-label="麦克风音量" value="0"></meter></div>
+        <div class="rec-controls">
+          <div><strong id="recTime">00:00</strong><small id="recState">准备就绪</small></div>
+          <button class="secondary-button" id="recPause" hidden>暂停</button>
+          <button class="save-button" id="recMain">开始录音</button>
+        </div>
+        <p id="recError" role="alert" hidden></p>
       </div>
-      <div id="categoryFilters" class="category-filters" role="group" aria-label="平台分类"></div>
+      <div class="toolbar-row rec-heading"><h2 id="recCount">本地录音</h2><span>无损录音 · 每分钟约 2.9 兆</span></div>
+      <div id="recList"></div>
     </section>
-
-    <section id="bookmarkList" class="bookmark-list" aria-live="polite"></section>
-    <section id="emptyState" class="empty-state" hidden>
-      <div class="empty-icon">✦</div>
-      <h2 id="emptyTitle">还没有代码书签</h2>
-      <p id="emptyText">把常用的单词、命令或一行代码放进来，之后随手一点就能复制。</p>
-      <button id="emptyAddButton" class="soft-button" type="button">添加第一条</button>
-    </section>
-
-    <footer class="app-footer"><span class="status-dot"></span><span id="syncLabel">正在连接本机文件</span><span class="footer-separator">·</span><span>单击复制，双击编辑</span></footer>
   </main>
-
-  <dialog id="editorDialog" class="editor-dialog">
-    <form id="editorForm" method="dialog">
-      <div class="dialog-heading">
-        <div><span class="eyebrow" id="dialogEyebrow">新建书签</span><h2 id="dialogTitle">添加代码书签</h2></div>
-        <button id="closeDialogButton" class="dialog-close" type="button" aria-label="关闭编辑窗口">×</button>
-      </div>
-      <label class="field-label" for="titleInput">名称 <span>用于快速识别</span></label>
-      <input id="titleInput" class="text-input" type="text" maxlength="48" placeholder="例如：数组去重" required>
-      <label class="field-label" for="contentInput">代码内容 <span>单词、一行或一小段都可以</span></label>
-      <textarea id="contentInput" class="code-input" rows="8" maxlength="100000" placeholder="例如：const unique = [...new Set(list)]" required></textarea>
-      <label class="field-label" for="categoryInput">平台分类 <span>方便筛选和查找</span></label>
-      <div class="category-picker">
-        <select id="categorySelect" class="text-input category-select" aria-label="选择已有分类">
-          <option value="">选择已有分类</option>
-        </select>
-        <input id="categoryInput" class="text-input category-input" type="text" maxlength="32" placeholder="输入新分类，例如：Godot">
-      </div>
-      <label class="field-label" for="noteInput">备注 <span>可选</span></label>
-      <textarea id="noteInput" class="text-input note-input" rows="5" maxlength="100000" wrap="soft" placeholder="例如：JavaScript / 常用工具"></textarea>
-      <div class="dialog-actions">
-        <button id="deleteButton" class="danger-button" type="button" hidden>删除</button>
-        <div class="dialog-actions-right"><button id="cancelButton" class="secondary-button" type="button">取消</button><button class="save-button" type="submit">保存书签</button></div>
+  <dialog class="editor-dialog" id="recConfirm">
+    <form method="dialog">
+      <h2>永久删除这条录音？</h2>
+      <p id="recTarget"></p>
+      <div class="dialog-actions-right">
+        <button class="secondary-button" value="cancel" autofocus>取消</button>
+        <button class="danger-button" value="delete">确认删除</button>
       </div>
     </form>
   </dialog>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+
+
+  <input id="files" type="file" multiple hidden accept=".png,.jpg,.jpeg,.webp,.gif,.bmp">
+  <input id="importInput" type="file" hidden accept=".json">
+  <dialog id="editorDialog">
+    <form id="editorForm">
+      <header><h2 id="dialogTitle">新建随手存</h2><button type="button" title="关闭" data-icon="x" data-close></button></header>
+      <label>标题<input id="titleInput" maxlength="100" placeholder="留空时自动取名 · 回车保存"></label>
+      <label>分类<input list="tags" id="categoryInput" maxlength="32" placeholder="通用"><datalist id="tags"></datalist></label>
+      <button type="button" class="drop" id="addImages" data-icon="image">选择、拖入或粘贴图片</button>
+      <div id="draft"></div>
+      <label>备注<textarea rows="3" maxlength="100000" id="noteInput" placeholder="记下想法或用途…"></textarea></label>
+      <label>代码<textarea rows="4" maxlength="100000" id="contentInput" placeholder="可选，保留原有格式"></textarea></label>
+      <footer><button type="button" data-close>取消</button><button class="primary" id="save" data-icon="check">保存</button></footer>
+    </form>
+  </dialog>
+  <dialog id="preview"><div id="stage"><img id="large" alt="原图"></div>
+    <footer><button title="上一张" id="prev" data-icon="left"></button><span id="counter"></span><button title="下一张" id="next" data-icon="right"></button>
+    <button id="minus" title="缩小" data-icon="minus"></button><button id="zoom" title="还原"></button><button id="plus" title="放大" data-icon="plus"></button>
+    <button id="copyPic" data-icon="copy">复制图片</button><button data-close title="关闭" data-icon="x"></button></footer>
+  </dialog>
+  <dialog id="updates">
+    <header><h2 data-icon="sync">检查更新</h2><button data-close data-icon="x" title="关闭"></button></header>
+    <p>当前版本 <b id="version"></b> · 64 位</p>
+    <label>更新仓库<input id="repo" placeholder="仓库主人/仓库名" spellcheck="false"></label>
+    <small>只使用你信任的公开仓库。更新前会备份旧程序，保留本地书签、图片和录音。</small>
+    <section id="updateResult" hidden><strong id="message"></strong><pre id="notes"></pre></section>
+    <footer><button id="reset">恢复默认</button><button id="check" class="primary">检查更新</button><button class="primary" id="install" hidden>立即下载并更新</button></footer>
+  </dialog>
+  <dialog id="ask"><form method="dialog"><h2 id="question"></h2><p id="details"></p><footer><button value="no" autofocus>取消</button><button value="yes" class="danger-button">确认</button></footer></form></dialog>
+  <div id="toast" role="status"></div>
+  <dialog id="prefs">
+<header><h2>截图设置</h2><button data-close>关闭</button></header>
+<div class="pair"><label>全局快捷键（按键即生效）<input id="shortcut" readonly placeholder="点击后按组合键"></label>
+<label>本地识屏<select id="engine"><option value="auto">高精度优先</option><option value="system">系统识屏</option></select></label></div>
+<div class="keyActions"><button id="clearKey">清除</button><button id="resetKey">恢复默认 (Alt+Q)</button></div>
+<small id="keyState" role="status"></small><small id="engineState"></small>
+<div class="pair"><label>翻译通道<select id="channel"><option value="api">大肥鱼 / 自定义接口</option><option value="free">谷歌翻译（免密钥）</option></select></label>
+<label>目标语言<input id="language" placeholder="简体中文"></label></div>
+<label>接口地址<input id="base" placeholder="https://…/v1" autocomplete="off"></label>
+<div class="pair"><label>模型<input id="model"></label><label>密钥<input id="key" type="password" autocomplete="off"></label></div>
+<small>仅在翻译时将文字发往所选服务。免密钥通道需要联网。改地址请重填密钥，输入 - 清除。</small>
+<small id="prefStatus"></small>
+<footer><button id="testApi">测试连接</button><button id="savePrefs" class="primary">保存设置</button></footer>
+</dialog>
+<script src="app.js"></script>
+<script src="settings.js"></script>
+  <script src="recorder.js"></script>
+</body></html>

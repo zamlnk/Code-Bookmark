@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "代码书签",
-  "version": "2.0.2",
+  "version": "2.3.2",
   "identifier": "com.zamlnk.codebookmark",
   "build": {
     "frontendDist": "../frontend",
@@ -13,15 +13,16 @@
     "windows": [
       {
         "title": "代码书签",
-        "width": 440,
-        "height": 380,
+        "width": 454,
+        "height": 528,
         "minWidth": 440,
-        "minHeight": 380,
+        "minHeight": 430,
+        "maximized": false,
         "resizable": true,
         "fullscreen": false
       }
     ],
-    "security": { "csp": null }
+    "security": { "csp": null, "assetProtocol": { "enable": true, "scope": [] } }
   },
   "bundle": {
     "active": true,

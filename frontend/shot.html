@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>截图</title>
+<link rel="stylesheet" href="shot.css">
+<canvas id="screen"></canvas>
+<div id="box" hidden><canvas id="layer"></canvas><label id="size"></label></div>
+<div id="guide" hidden>拖动选择区域 · 右键退出</div>
+<div id="zoom" hidden><canvas width="195" height="135"></canvas><div></div><small>按 C 复制色值 · Shift 切换格式</small></div>
+<div id="bar" class="panel" role="toolbar" aria-label="截图工具" hidden></div>
+<div id="colors" class="panel" role="toolbar" aria-label="标注设置" hidden>
+<section id="lineMode"></section><section id="pen"></section>
+<select id="font" aria-label="字号"><option>16</option><option selected>24</option><option>32</option><option>48</option><option>64</option></select>
+<section id="swatches"></section><input type="color" value="#ff5252" aria-label="自定义颜色">
+</div>
+<aside class="panel" hidden><section id="panelActions"></section><small></small><article></article></aside>
+<div id="scroll" class="panel" hidden><span></span><label><input type="checkbox"> 自动滚动</label><button>完成拼接</button><button>取消</button></div>
+<textarea id="typing" placeholder="输入文字" aria-label="输入文字" hidden></textarea>
+<div id="textHelp" hidden>回车换行 · Ctrl+回车确认</div>
+<div id="hint" role="tooltip" hidden></div><div id="tip" hidden></div>
+<script src="common.js"></script><script src="draw.js"></script><script src="shot.js"></script></html>
